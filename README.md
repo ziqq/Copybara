@@ -81,6 +81,23 @@ exactly one job well. That is the entire scope of Copybara.
   frontmost app (it synthesizes <kbd>⌘</kbd><kbd>V</kbd>). Copybara never reads the
   screen or other apps' contents.
 
+## Back up and protect your clipboard history
+
+If you installed Copybara from a DMG, its history lives in
+`~/Library/Application Support/Copybara`. Back up the entire folder with Time
+Machine or another backup tool. It contains the SQLite database, its journal,
+and separate files for attachments. For a manual backup, quit Copybara before
+copying the folder. To recover deleted history, restore a copy from before the
+deletion while Copybara is closed.
+
+Add Copybara to the **Uninstaller** and **System Junk** ignore lists in
+CleanMyMac X. If the history folder appears under **Leftovers**, exclude it from
+cleanup too. Use Finder to remove individual old builds and decline any offer
+to remove their associated data. A complete uninstall can remove the history
+shared by those builds.
+[CleanMyMac X ignore lists](https://macpaw.com/support/cleanmymac-x/knowledgebase/cleanmymac-safety)
+· [Back up with Time Machine](https://support.apple.com/en-us/104984)
+
 ## Tech stack
 
 | Concern | Choice |
