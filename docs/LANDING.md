@@ -6,8 +6,10 @@ Public origin: https://copybara.ustinoff.dev. GitHub Pages serves the output
 of `.github/workflows/landing.yml` from `main`, using the GitHub Actions source.
 
 The site uses Nunjucks, SCSS, TypeScript and Vite. English lives at `/`, Russian
-at `/ru/`; each locale includes a privacy page. System fonts and local images
-avoid third-party scripts, fonts and analytics.
+at `/ru/`; each locale includes a privacy page. Fonts and images are served
+with the site. Yandex Metrica counts visits and clicks on the download buttons
+on the public origin. To report those clicks as a goal, configure a JavaScript
+event goal with the identifier `download_click` in the counter settings.
 
 ```sh
 npm ci
