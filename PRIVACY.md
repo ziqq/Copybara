@@ -1,6 +1,6 @@
 # Copybara privacy policy
 
-Last updated: 3 November 2026.
+Last updated: 2 December 2026.
 This policy covers Copybara for macOS and this website. Developer: Anton Ustinoff. Contact: [a.a.ustinoff@gmail.com](mailto:a.a.ustinoff@gmail.com).
 
 ## Clipboard history stays on your Mac
@@ -22,7 +22,10 @@ Use the app's history controls to delete stored clips. Snippets are managed sepa
 
 ## This website
 
-This website is hosted by GitHub Pages. GitHub processes technical request information to operate its hosting service; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The website has no analytics, advertising, tracking cookies or third-party scripts. Fonts and product images are served with the site.
+This website is hosted by GitHub Pages. GitHub processes technical request information to operate its hosting service; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+The website uses Yandex Metrica to measure visits and clicks on its download buttons. Yandex may process page URLs, referrers, IP addresses and browser information and use cookies or browser storage for analytics. See [Yandex’s privacy policy](https://yandex.ru/legal/confidential/) and the [Metrica opt-out instructions](https://yandex.ru/support/metrica/en/general/opt-out). Fonts and product images are served with the site.
+
 The language selector saves only your chosen language in this website's local storage. It does not access the app or its clipboard history. You can clear this preference in your browser's site-data settings. Download, email and support links lead to external services.
 
 ## Changes and contact

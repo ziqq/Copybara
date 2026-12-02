@@ -11,6 +11,8 @@
  * every switch also carries `?lang=` and works without it.
  */
 
+import {initializeAnalytics} from './analytics.ts';
+
 /** Local storage key for the manual language choice. */
 const languageKey = 'copybara.landing.language';
 
@@ -54,7 +56,11 @@ const preferredLanguage = supportedLanguage(explicitLanguage)
   ? explicitLanguage
   : savedLanguage() || (currentLanguage === 'ru' ? 'ru' : browserLanguage || 'en');
 
-if (preferredLanguage !== currentLanguage) location.replace(languageURL(preferredLanguage));
+if (preferredLanguage !== currentLanguage) {
+  location.replace(languageURL(preferredLanguage));
+} else {
+  initializeAnalytics();
+}
 
 /** Binds the language selector; a manual change is saved ahead of browser detection. */
 function bindLanguagePicker() {

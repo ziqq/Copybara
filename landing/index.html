@@ -9,7 +9,7 @@
       <h1 id="intro">{{ t.hero.title }}</h1>
       <p class="lead">{{ t.hero.lead }}</p>
       <div class="actions">
-        <a class="button" href="{{ links.download }}">{{ t.hero.download }}</a>
+        <a class="button" href="{{ links.download }}" data-download>{{ t.hero.download }}</a>
         <a class="button secondary" href="{{ links.guide }}">{{ t.hero.guide }}</a>
       </div>
       <p class="notice">{{ t.hero.note }}</p>
@@ -61,7 +61,7 @@
   <section class="download" aria-labelledby="download-title">
     <h2 id="download-title">{{ t.download.title }}</h2>
     <p>{{ t.download.requirements }}</p>
-    <a class="button" href="{{ links.download }}">{{ t.hero.download }}</a>
+    <a class="button" href="{{ links.download }}" data-download>{{ t.hero.download }}</a>
     <a class="release-link" href="{{ links.releases }}">{{ t.download.releases }}</a>
   </section>
   <section class="support" id="support" aria-labelledby="support-title">
