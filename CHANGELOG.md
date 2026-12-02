@@ -13,6 +13,14 @@ Use and redistribution are subject to LICENSE.
       (no third-party telemetry).
 
 
+## 0.1.15
+- **ADDED**: Yandex Metrica on the English and Russian landing pages measures
+  visits and clicks on the download buttons. The website privacy policy now
+  describes this collection.
+- **ADDED**: The README explains how to back up clipboard history and exclude
+  Copybara from CleanMyMac X cleanup.
+
+
 ## 0.1.14
 - **FIXED**: The side preview stays visible when clipboard history is opened
   over another app.
