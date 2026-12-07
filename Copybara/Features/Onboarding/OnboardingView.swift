@@ -3,8 +3,7 @@
 
 import SwiftUI
 
-/// First-run welcome screen: explains how Copybara works and the single
-/// Accessibility permission it needs to paste into other apps.
+/// Introduces Copybara and the permission needed to send the Paste shortcut.
 struct OnboardingView: View {
     var onGrant: () -> Void
     var onOpenSettings: () -> Void
@@ -36,16 +35,12 @@ struct OnboardingView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("One permission")
                     .font(.system(size: 13, weight: .semibold))
-                Text("To paste into the app you were using, Copybara needs Accessibility access. It never reads your screen.")
-                    .font(.system(size: 12))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("After an update, remove Copybara from Accessibility and add the installed app again.")
+                Text("Allow Copybara to send the Paste shortcut to the app you were using.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Button("Grant Accessibility…", action: onGrant)
+                    Button("Allow Automatic Pasting…", action: onGrant)
                     Button("Open Settings", action: onOpenSettings)
                 }
             }

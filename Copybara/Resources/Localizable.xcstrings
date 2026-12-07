@@ -261,71 +261,6 @@
         }
       }
     },
-    "Accessibility": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accessibility"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Универсальный доступ"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedienungshilfen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accessibilité"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accesibilidad"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accessibilità"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acessibilidade"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "辅助功能"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アクセシビリティ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "손쉬운 사용"
-          }
-        }
-      }
-    },
     "Actions": {
       "extractionState": "manual",
       "localizations": {
@@ -586,70 +521,6 @@
         }
       }
     },
-    "After an update, remove Copybara from Accessibility and add the installed app again.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After an update, remove Copybara from Accessibility and add the installed app again."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "После обновления удалите Copybara из «Универсального доступа» и снова добавьте установленное приложение."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entferne Copybara nach einem Update aus den Bedienungshilfen und füge die installierte App erneut hinzu."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Après une mise à jour, retirez Copybara de la liste Accessibilité, puis ajoutez à nouveau l’application installée."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Después de actualizar, elimina Copybara de Accesibilidad y vuelve a añadir la aplicación instalada."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dopo un aggiornamento, rimuovi Copybara da Accessibilità e aggiungi nuovamente l’app installata."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Após uma atualização, remova o Copybara de Acessibilidade e adicione novamente o aplicativo instalado."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新后，请从“辅助功能”列表中移除 Copybara，然后重新添加已安装的应用。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アップデート後は、アクセシビリティから Copybara を削除し、インストール済みのアプリをもう一度追加してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "업데이트 후 손쉬운 사용 목록에서 Copybara를 제거하고 설치된 앱을 다시 추가하세요."
-          }
-        }
-      }
-    },
     "All": {
       "extractionState": "manual",
       "localizations": {
@@ -715,6 +586,136 @@
         }
       }
     },
+    "Allow Automatic Pasting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Automatic Pasting…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить автоматическую вставку…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisches Einfügen erlauben…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser le collage automatique…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir el pegado automático…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti di incollare automaticamente…"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir colagem automática…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许自动粘贴…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ペーストを許可…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 붙여넣기 허용…"
+          }
+        }
+      }
+    },
+    "Allow Copybara to send the Paste shortcut to the app you were using.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Copybara to send the Paste shortcut to the app you were using."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите Copybara отправлять сочетание клавиш вставки в приложение, в котором вы работали."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaube Copybara, den Einfüge-Kurzbefehl an die zuvor verwendete App zu senden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisez Copybara à envoyer le raccourci Coller à l’app que vous utilisiez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que Copybara envíe el atajo de Pegado a la aplicación que estabas usando."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti a Copybara di inviare la scorciatoia Incolla all’app che stavi usando."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permita que o Copybara envie o atalho Colar para a aplicação que estava a usar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 Copybara 将粘贴快捷键发送到您之前使用的应用。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copybara が使用中だったアプリにペーストのショートカットを送信することを許可してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copybara가 사용 중이던 앱에 붙여넣기 단축키를 보낼 수 있도록 허용하세요."
+          }
+        }
+      }
+    },
     "Appearance": {
       "extractionState": "manual",
       "localizations": {
@@ -776,6 +777,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "모양"
+          }
+        }
+      }
+    },
+    "Automatic Pasting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic Pasting"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматическая вставка"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisches Einfügen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collage automatique"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pegado automático"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incolla automatico"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colagem automática"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动粘贴"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動ペースト"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 붙여넣기"
           }
         }
       }
@@ -2259,71 +2325,6 @@
         }
       }
     },
-    "Enable Accessibility to paste automatically": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enable Accessibility to paste automatically"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешите универсальный доступ для вставки"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedienungshilfen für automatisches Einfügen erlauben"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autorisez l’accessibilité pour coller automatiquement"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activa accesibilidad para pegar automáticamente"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consenti l’accessibilità per incollare automaticamente"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permita a acessibilidade para colar automaticamente"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "授权辅助功能以自动粘贴"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動貼り付けにはアクセシビリティを許可"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "자동 붙여넣기를 위해 손쉬운 사용 허용"
-          }
-        }
-      }
-    },
     "Everything stays on your Mac — no cloud, no accounts.": {
       "extractionState": "manual",
       "localizations": {
@@ -2840,71 +2841,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "시작하기"
-          }
-        }
-      }
-    },
-    "Grant Accessibility…": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Grant Accessibility…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Разрешить универсальный доступ…"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedienungshilfen erlauben …"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autoriser l’accessibilité…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permitir accesibilidad…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consenti accessibilità…"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Permitir acessibilidade…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "授权辅助功能…"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アクセシビリティを許可…"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "손쉬운 사용 허용…"
           }
         }
       }
@@ -4713,71 +4649,6 @@
         }
       }
     },
-    "Open Accessibility Settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Accessibility Settings"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть настройки универсального доступа"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedienungshilfen öffnen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir les réglages d’accessibilité"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir ajustes de accesibilidad"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri impostazioni di accessibilità"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir definições de acessibilidade"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开辅助功能设置"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アクセシビリティ設定を開く"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "손쉬운 사용 설정 열기"
-          }
-        }
-      }
-    },
     "Open Releases": {
       "extractionState": "manual",
       "localizations": {
@@ -4904,71 +4775,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "설정 열기"
-          }
-        }
-      }
-    },
-    "Open System Settings › Privacy & Security › Accessibility": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open System Settings › Privacy & Security › Accessibility"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть системные настройки › Конфиденциальность и безопасность › Универсальный доступ"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen öffnen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir Réglages Système › Confidentialité et sécurité › Accessibilité"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Ajustes del Sistema › Privacidad y seguridad › Accesibilidad"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri Impostazioni di Sistema › Privacy e sicurezza › Accessibilità"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Definições do Sistema › Privacidade e segurança › Acessibilidade"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开系统设置 › 隐私与安全性 › 辅助功能"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "システム設定 › プライバシーとセキュリティ › アクセシビリティを開く"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "시스템 설정 › 개인정보 보호 및 보안 › 손쉬운 사용 열기"
           }
         }
       }
@@ -6984,71 +6790,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "제목"
-          }
-        }
-      }
-    },
-    "To paste into the app you were using, Copybara needs Accessibility access. It never reads your screen.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To paste into the app you were using, Copybara needs Accessibility access. It never reads your screen."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Для вставки в приложение Copybara нужен универсальный доступ. Содержимое экрана не считывается."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zum Einfügen in die zuvor verwendete App benötigt Copybara Zugriff auf Bedienungshilfen. Ihr Bildschirm wird niemals ausgelesen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pour coller dans l’app que vous utilisiez, Copybara a besoin de l’autorisation d’accessibilité. Il ne lit jamais votre écran."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para pegar en la app que estabas usando, Copybara necesita acceso de accesibilidad. Nunca lee tu pantalla."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Per incollare nell’app che stavi usando, Copybara richiede l’accesso all’accessibilità. Non legge mai lo schermo."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para colar na app que estava a utilizar, o Copybara precisa de acesso à acessibilidade. Nunca lê o seu ecrã."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copybara 需要辅助功能权限，才能将内容粘贴到你使用的应用中。它不会读取屏幕。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用していたアプリに貼り付けるには、アクセシビリティの許可が必要です。画面の内容を読み取ることはありません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사용 중이던 앱에 붙여넣으려면 Copybara에 손쉬운 사용 권한이 필요합니다. 화면 내용은 읽지 않습니다."
           }
         }
       }

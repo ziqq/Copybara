@@ -70,7 +70,7 @@ to the version-specific DMG asset. Sparkle requires valid archive and feed
 signatures before installing; downloading a DMG in a browser remains available
 for first-time installation.
 
-## Release signing and Accessibility
+## Release signing and paste permission
 
 Releases from 0.1.6 initially used an Apple Development certificate. The
 production workflow now requires the owner's **Developer ID Application**
@@ -80,11 +80,10 @@ hardened runtime, secure timestamp, sealed bundle, nested Sparkle code and
 mutual designated requirements across version changes.
 
 The first migration from Apple Development or ad-hoc signing changes the
-signing requirement. If pasting stops, remove the old Accessibility grant with
-− and add `/Applications/Copybara.app` again. The version-change check applies
-to successive Developer ID builds; it does not prove continuity with the old
-Apple Development identity. The existing Sparkle Ed25519 key and feed remain
-unchanged.
+signing requirement. If direct pasting stops, remove the old keyboard-event
+grant from Privacy & Security and grant it again to the installed Copybara.
+The version-change check verifies signing continuity across successive
+Developer ID builds. The existing Sparkle Ed25519 key and feed remain unchanged.
 
 ## Production configuration
 
@@ -140,14 +139,12 @@ existing tag-based DMG release workflow for direct downloads.
 The store scheme builds the app only. Run the existing regression suite using
 the direct-distribution project; it includes Sparkle-specific tests.
 
-This build configuration is not evidence of App Review approval. Automatic
-pasting still uses Accessibility and posted keyboard events, so validate it on
-supported macOS versions and explain the behavior to App Review. A local probe
-on macOS 26.7.2 confirmed that the existing Paster inserts text into another
-native application with App Sandbox enforced, including after a fresh manual
-Accessibility grant. If Copybara is absent from the list, use + to add
-`/Applications/Copybara.app`, then enable it. This does not establish behavior
-on older macOS versions or successful insertion in every browser/Electron app.
+Starting with 0.1.16, both builds use Core Graphics to request PostEvent access
+and send Command-V when the user asks Copybara to paste a clip. The permission
+prompt and trust check use Core Graphics APIs. The name of the permission in
+Privacy & Security varies by macOS version. Follow the
+[App Review steps](appstore/REVIEW_NOTES.md) to verify direct pasting with a fresh
+permission grant in the sandboxed build.
 
 The Store bundle includes `container-migration.plist`. On first sandbox launch,
 macOS moves the existing `Application Support/Copybara` directory and bundle
@@ -168,7 +165,8 @@ xattr -dr com.apple.quarantine /Applications/Copybara.app
 ```
 
 An ad-hoc local build is tied to its exact binary and loses its previous
-Accessibility grant after changes. To use a stable installed certificate:
+permission to send keyboard events after changes. To use a stable installed
+certificate:
 
 ```bash
 COPYBARA_CODE_SIGN_IDENTITY=<certificate-SHA1> ./scripts/build_dmg.sh

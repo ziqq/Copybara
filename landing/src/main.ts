@@ -5,10 +5,9 @@
  *
  * Language selection for the public landing page.
  *
- * Priority: an explicit `?lang=en|ru`, then the manual choice saved in this
- * site's local storage, then the page's own language for direct `/ru/` URLs,
- * then the first supported browser language. Storage may be unavailable, so
- * every switch also carries `?lang=` and works without it.
+ * Priority: an explicit `?lang=en|ru`, then the language of a direct `/ru/` URL,
+ * then the saved manual choice, then the first supported browser language.
+ * Every switch carries `?lang=` so it works even if storage is unavailable.
  */
 
 import {initializeAnalytics} from './analytics.ts';
@@ -40,21 +39,22 @@ function savedLanguage() {
   }
 }
 
-/** Returns the same page in [language] with an explicit `?lang=` and the current fragment. */
+/** Returns the same page in [language], retaining its query and fragment. */
 function languageURL(language: 'en' | 'ru') {
   const target = new URL(`${language === 'ru' ? 'ru/' : ''}${page}`, siteURL);
+  target.search = location.search;
   target.searchParams.set('lang', language);
   target.hash = location.hash;
   return target;
 }
 
 const explicitLanguage = new URL(location.href).searchParams.get('lang');
-const browserLanguage = (navigator.languages || [navigator.language])
+const browserLanguage = (navigator.languages?.length ? navigator.languages : [navigator.language])
   .map(value => String(value).split('-')[0].toLowerCase())
   .find(supportedLanguage);
 const preferredLanguage = supportedLanguage(explicitLanguage)
   ? explicitLanguage
-  : savedLanguage() || (currentLanguage === 'ru' ? 'ru' : browserLanguage || 'en');
+  : currentLanguage === 'ru' ? 'ru' : savedLanguage() || browserLanguage || 'en';
 
 if (preferredLanguage !== currentLanguage) {
   location.replace(languageURL(preferredLanguage));

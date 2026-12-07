@@ -116,7 +116,7 @@ services; services never depend on screens.
   that can become key so the search field receives keystrokes; hosts `PopupView`
   via `NSHostingView`.
 - **`Paster`** — places an item on the pasteboard and synthesizes
-  <kbd>⌘V</kbd> with `CGEvent`; owns the Accessibility-permission check/prompt.
+  <kbd>⌘V</kbd> with `CGEvent`; checks and requests Core Graphics PostEvent access.
 - **`AppSettings`** — typed wrapper over `UserDefaults` (history size, sort/search
   mode, icon visibility, popup position, privacy, appearance).
 - **`UpdaterController`** — on-demand update installation through Sparkle:
@@ -179,9 +179,8 @@ Rule: **never** call a newer-OS API unconditionally. Gate it with `@available` /
 
 ## 7. Permissions & privacy
 
-- **Accessibility** — the *only* permission Copybara needs, used solely to
-  synthesize <kbd>⌘V</kbd> for paste. Requested lazily on first paste with a clear
-  explanation. Copybara never reads the screen or other apps' content.
+- **PostEvent** — macOS permission to send the Paste keyboard shortcut.
+  Copybara requests it when the user enables automatic pasting.
 - **No network.** The app makes no network calls; history stays on-device.
 - **Secret data** is filtered before it ever reaches storage (see
   `PasteboardFilter`).

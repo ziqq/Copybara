@@ -47,7 +47,7 @@ elif [ -n "${DEVELOPMENT_TEAM:-}" ]; then
 else
   # Ad-hoc, not unsigned: with signing disabled only the linker signs the
   # executable (identifier "Copybara") and the bundle is left unsealed, which
-  # breaks the Accessibility grant. Ad-hoc seals it as dev.ustinoff.copybara.
+  # can disrupt the PostEvent grant. Ad-hoc seals it as dev.ustinoff.copybara.
   # Overrides any team from Config/Local.xcconfig.
   echo "No DEVELOPMENT_TEAM set — building an ad-hoc signed app (no certificate)."
   SIGN_ARGS=(CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=)

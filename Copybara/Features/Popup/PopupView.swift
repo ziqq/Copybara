@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Anton Ustinoff. All rights reserved.
 // Use and redistribution are subject to LICENSE.
 
-import ApplicationServices
 import SwiftUI
 
 /// An action available for the selected clip, surfaced in the ⌘K actions menu.
@@ -41,9 +40,9 @@ struct PopupView: View {
     @FocusState private var searchFocused: Bool
     @FocusState private var noteFocused: Bool
     @State private var previewItem: ClipItemDO?
-    @State private var axTrusted: Bool = Paster().hasAccessibilityPermission
+    @State private var canPostEvents = Paster().hasPostEventAccess
 
-    private let axTimer = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
+    private let permissionTimer = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -74,9 +73,9 @@ struct PopupView: View {
                 if editing != nil { noteFocused = true } else if autoFocus { searchFocused = true }
             }
         }
-        .onReceive(axTimer) { _ in
-            let trusted = Paster().hasAccessibilityPermission
-            if trusted != axTrusted { axTrusted = trusted }
+        .onReceive(permissionTimer) { _ in
+            let authorized = Paster().hasPostEventAccess
+            if authorized != canPostEvents { canPostEvents = authorized }
         }
     }
 
@@ -205,16 +204,18 @@ struct PopupView: View {
         HStack(spacing: 8) {
             // The warning takes the icon's place instead of the whole footer, so
             // Paste and the ⌘K actions (Delete, Pin…) stay reachable.
-            if axTrusted || oo.isPreview {
+            if canPostEvents || oo.isPreview {
                 Image(nsImage: AppIconProvider.applicationIcon)
                     .resizable()
                     .frame(width: 16, height: 16)
             } else {
-                Button { OnboardingController.openAccessibilitySettings() } label: {
-                    accessibilityWarning
+                Button {
+                    if !Paster().requestPostEventAccess() { OnboardingController.openAccessibilitySettings() }
+                } label: {
+                    pastePermissionWarning
                 }
                 .buttonStyle(.plain)
-                .help("Open System Settings › Privacy & Security › Accessibility")
+                .help("Allow Automatic Pasting…")
             }
 
             Spacer()
@@ -303,12 +304,12 @@ struct PopupView: View {
         .buttonStyle(.plain)
     }
 
-    private var accessibilityWarning: some View {
+    private var pastePermissionWarning: some View {
         HStack(spacing: 6) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 11))
                 .foregroundStyle(.orange)
-            Text("Enable Accessibility to paste automatically")
+            Text("Allow Automatic Pasting…")
                 .font(.system(size: 11))
                 .lineLimit(1)
             Image(systemName: "chevron.right")
