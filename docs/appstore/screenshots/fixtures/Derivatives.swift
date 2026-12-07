@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Anton Ustinoff. All rights reserved.
 // Use and redistribution are subject to LICENSE.
 import AppKit
+import CoreText
 import ImageIO
 
 func context(_ width: Int, _ height: Int) -> CGContext {
@@ -25,6 +26,21 @@ private func gradient(_ colors: [CGColor]) -> CGGradient {
 }
 
 private let storeFrame = CGRect(x: 0, y: 0, width: 2880, height: 1800)
+private let windowTop: CGFloat = 238
+
+private func drawHeading(_ title: String, in context: CGContext) {
+    let style: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 92, weight: .bold),
+        .foregroundColor: NSColor.white,
+    ]
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: title, attributes: style))
+    var ascent: CGFloat = 0
+    var descent: CGFloat = 0
+    let width = CGFloat(CTLineGetTypographicBounds(line, &ascent, &descent, nil))
+    context.textPosition = CGPoint(x: (storeFrame.width - width) / 2,
+                                   y: storeFrame.height - 116 - (ascent - descent) / 2)
+    CTLineDraw(line, context)
+}
 
 private func makeBackdrop() -> CGImage {
     let backdrop = context(Int(storeFrame.width), Int(storeFrame.height))
@@ -91,6 +107,10 @@ let output = URL(fileURLWithPath: CommandLine.arguments[2])
 let backdrop = loadImage(from: URL(fileURLWithPath: CommandLine.arguments[3]))
 let sheet = context(1440, 600)
 let names = ["01-history", "02-pins", "03-settings"]
+let headings = [
+    ["Find what you copied", "Pin what you reuse", "Make Copybara yours"],
+    ["Найдите нужное в истории", "Закрепляйте важное", "Настройте Copybara под себя"],
+]
 
 for (row, locale) in ["en", "ru"].enumerated() {
     let store = output.appendingPathComponent(locale)
@@ -105,13 +125,15 @@ for (row, locale) in ["en", "ru"].enumerated() {
             // Fit the unmodified native preferences window to the Store canvas.
             opaque.draw(backdrop, in: storeFrame)
             opaque.interpolationQuality = .high
-            let height = storeFrame.height - 96
+            let bottom: CGFloat = 48
+            let height = storeFrame.height - windowTop - bottom
             let width = height * CGFloat(image.width) / CGFloat(image.height)
-            opaque.draw(image, in: CGRect(x: (storeFrame.width - width) / 2, y: 48, width: width, height: height))
+            opaque.draw(image, in: CGRect(x: (storeFrame.width - width) / 2, y: bottom, width: width, height: height))
         } else {
             // The native capture already includes the backdrop beneath Liquid Glass.
             opaque.draw(image, in: storeFrame)
         }
+        drawHeading(headings[row][column], in: opaque)
         let storeImage = opaque.makeImage()!
         try save(storeImage, to: store.appendingPathComponent("\(name).png"))
 

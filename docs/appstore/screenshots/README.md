@@ -1,7 +1,7 @@
 # App Store screenshots
 
 The six screenshots show the production Mac App Store popup and settings
-window with demo clips in English and Russian.
+window with demo clips and a short heading per scene in English and Russian.
 
 | Language | Clipboard history | Pinned clips | Settings |
 | --- | --- | --- | --- |

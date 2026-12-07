@@ -15,6 +15,8 @@ enum ScreenshotRenderer {
     }
 
     private static let canvas = NSSize(width: 1440, height: 900)
+    private static let popupScale: CGFloat = 1.92
+    private static let popupTop: CGFloat = 119
     private static var window: NSWindow?
 
     static func showPopup() {
@@ -32,12 +34,14 @@ enum ScreenshotRenderer {
         }
 
         let model = PopupOO.preview(shot == .pins ? pinnedItems() : sampleItems())
+        let popupHeight = PopupMetrics.totalHeight(for: model.results.count) * popupScale
         let scene = ZStack {
             Image(nsImage: backdrop)
                 .resizable()
                 .frame(width: canvas.width, height: canvas.height)
             PopupView(oo: model, autoFocus: false, useGlass: true, onCommit: { _ in })
-                .scaleEffect(2.05)
+                .scaleEffect(popupScale)
+                .position(x: canvas.width / 2, y: popupTop + popupHeight / 2)
         }
         .frame(width: canvas.width, height: canvas.height)
         .clipped()
