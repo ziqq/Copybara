@@ -13,6 +13,13 @@ Use and redistribution are subject to LICENSE.
       (no third-party telemetry).
 
 
+## 0.1.16
+- **FIXED**: Automatic pasting requests Core Graphics keyboard event posting
+  permission through the same flow in both builds.
+- **FIXED**: Direct links to the Russian landing page and privacy policy open
+  in Russian even when English is saved as the preferred language.
+
+
 ## 0.1.15
 - **ADDED**: Yandex Metrica on the English and Russian landing pages measures
   visits and clicks on the download buttons. The website privacy policy now

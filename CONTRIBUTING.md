@@ -34,8 +34,8 @@ xcodegen generate      # the .xcodeproj is generated, not committed
 open Copybara.xcodeproj
 ```
 
-Sign with your free Apple ID (Personal Team) to run locally, and grant
-Accessibility on first paste. See the README for details.
+Sign with your free Apple ID (Personal Team) to run locally. Grant permission
+to post keyboard events when enabling automatic pasting. See the README for details.
 
 ## Running tests
 

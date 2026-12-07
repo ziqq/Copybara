@@ -1,49 +1,50 @@
 # App Store screenshots
 
-Three English and three Russian screenshots of the production `PopupView` and
-`SettingsView`, rendered in a separate native screenshot fixture with fixed demo
-data. The presentation canvas and captions are screenshot-only; no app UI is
-invented and no user clipboard content is used.
+The six screenshots show the production Mac App Store popup and settings
+window with demo clips in English and Russian.
 
-- `en/` and `ru/`: upload PNGs, 2880 × 1800 pixels, RGB, no alpha channel.
-- `web/en/` and `web/ru/`: the same compositions at 1440 × 900, JPEG quality 85,
-  for the landing page. Use these instead of the large upload PNGs.
-- `web/en/*-window.png` and `web/ru/*-window.png`: native-window crops from the
-  original PNG captures for the landing page, without presentation titles or
-  backgrounds. No app UI is changed.
+| Language | Clipboard history | Pinned clips | Settings |
+| --- | --- | --- | --- |
+| English | [History](en/01-history.png) | [Pinned clip](en/02-pins.png) | [Settings](en/03-settings.png) |
+| Русский | [История](ru/01-history.png) | [Закреплённая запись](ru/02-pins.png) | [Настройки](ru/03-settings.png) |
+
+- `en/` and `ru/`: upload PNGs, 2880 × 1800 pixels, opaque RGB. The screenshot
+  fixture places the backdrop beneath the native Liquid Glass popup before
+  capture. The export places the native Settings window over the same backdrop.
+- `web/en/` and `web/ru/`: separate landing page images, including the native
+  window crops with transparent corners.
 - `contact-sheet.png`: review only, English above Russian.
 - `manifest.json`: upload file order, language and dimensions.
 
-The three scenes show clipboard history, a pinned clip with its comment, and
-native preferences. The preferences capture shows the visible viewport of the
-real scrollable form; it does not rearrange or fabricate settings. The existing
-production example image is a fixed color sample. Demo text can remain in
-English inside the Russian UI, as actual copied content is not translated.
+The history scene shows seven recent clips of several types. The pinned scene
+shows six pinned clips with comments. The settings scene uses the application's
+own active settings window with its original proportions.
 
 Apple's current [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
-allow this Mac screenshot size and PNG format. The files were checked for exact
-dimensions and opaque RGB export, and all six compositions were visually reviewed.
+allow this Mac screenshot size and require images without transparency. All six
+upload files were checked for exact dimensions and opaque RGB export.
 
 ## Re-export
 
-From the repository root on a Mac with Xcode, XcodeGen and screen capture access:
+From the repository root on a Mac with macOS 26 or later, Xcode, XcodeGen and
+screen capture access:
 
 ```sh
 python3 scripts/export_appstore_screenshots.py --build
 ```
 
-This copies source files into `build/appstore-screenshots/source`, substitutes
-only the screenshot renderer in that copy, builds under a dedicated bundle ID,
-and captures each native window. It does not change production app sources,
-launch the installed Copybara, start clipboard monitoring, or change the user's
-clipboard. Each capture process is stopped in a `finally` block. The screenshot
-fixture's data home and build products remain under `build/appstore-screenshots`.
+The script builds `project.appstore.yml` from a temporary source copy with the
+screenshot renderer and a dedicated bundle ID. Each fixture exits after its
+native window is captured. The raw PNGs, isolated home and build products remain
+under `build/appstore-screenshots`.
 
-To regenerate only opaque PNGs, web JPEGs and the contact sheet from existing
-captures, without native UI interaction:
+To regenerate the upload PNGs and contact sheet from the captured windows,
+use the backdrop bundled with the screenshot fixture:
 
 ```sh
 xcrun swift -module-cache-path build/appstore-screenshots/ModuleCache \
   docs/appstore/screenshots/fixtures/Derivatives.swift \
-  "$PWD/docs/appstore/screenshots"
+  "$PWD/build/appstore-screenshots/captures" \
+  "$PWD/docs/appstore/screenshots" \
+  "$PWD/build/appstore-screenshots/StoreDerivedData/Build/Products/Debug/Copybara Debug.app/Contents/Resources/StoreBackdrop.png"
 ```

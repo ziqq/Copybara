@@ -26,7 +26,7 @@ final class PopupController {
 
     private var previewPanel: NSPanel?
     private var previewHosting: NSHostingView<PreviewCard>?
-    private var didPromptAccessibility = false
+    private var didPromptPostEventAccess = false
     private var moveObserver: NSObjectProtocol?
     private var lastProgrammaticOrigin: NSPoint?
 
@@ -503,14 +503,14 @@ final class PopupController {
         SnippetExpander.expand(text, clipboard: NSPasteboard.general.string(forType: .string) ?? "")
     }
 
-    /// Shared paste tail: requires Accessibility, then re-activates the previous
+    /// Shared paste tail: requires PostEvent access, then re-activates the previous
     /// app and synthesizes ⌘V. The content is already on the pasteboard.
     private func finishPaste() {
-        guard paster.hasAccessibilityPermission else {
+        guard paster.hasPostEventAccess else {
             // Content is on the pasteboard; tell the user how to enable automatic
             // paste instead of silently doing nothing.
-            Log.paste.error("Committed to pasteboard only — Accessibility not granted")
-            handleMissingAccessibility()
+            Log.paste.error("Committed to pasteboard only — PostEvent permission missing")
+            handleMissingPostEventAccess()
             return
         }
         guard let target = previousApp, !target.isTerminated else {
@@ -523,14 +523,14 @@ final class PopupController {
 
     /// Content is already on the pasteboard. Reopen the permission guide so a
     /// suppressed system prompt cannot leave the user without a recovery path.
-    private func handleMissingAccessibility() {
+    private func handleMissingPostEventAccess() {
         if let onAccessibilityRequired {
             onAccessibilityRequired()
             return
         }
-        guard !didPromptAccessibility else { return }
-        didPromptAccessibility = true
-        paster.ensureAccessibilityPermission()
+        guard !didPromptPostEventAccess else { return }
+        didPromptPostEventAccess = true
+        paster.requestPostEventAccess()
     }
 
     private func reactivate(_ target: NSRunningApplication) {

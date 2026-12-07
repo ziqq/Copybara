@@ -2,7 +2,6 @@
 // Use and redistribution are subject to LICENSE.
 
 import AppKit
-import ApplicationServices
 import Combine
 import Foundation
 import UniformTypeIdentifiers
@@ -68,8 +67,8 @@ final class SettingsOO: ObservableObject {
     @Published var snippets: [Snippet] {
         didSet { snippetStore.save(snippets) }
     }
-    /// Whether Copybara currently holds the Accessibility permission.
-    @Published private(set) var accessibilityGranted = Paster().hasAccessibilityPermission
+    /// Whether macOS allows Copybara to send the Paste shortcut.
+    @Published private(set) var canPostEvents = Paster().hasPostEventAccess
 
     /// Whether the OS supports toggling launch at login (macOS 13+).
     let launchAtLoginSupported = LaunchAtLoginManager.isSupported
@@ -104,8 +103,8 @@ final class SettingsOO: ObservableObject {
     /// Re-reads state that can change outside the form (System Settings, the
     /// status-item menu) while the window is open.
     func refreshExternalState() {
-        let granted = Paster().hasAccessibilityPermission
-        if granted != accessibilityGranted { accessibilityGranted = granted }
+        let granted = Paster().hasPostEventAccess
+        if granted != canPostEvents { canPostEvents = granted }
         if settings.ignoreAllCopies != ignoreAllCopies { ignoreAllCopies = settings.ignoreAllCopies }
         if settings.popupPosition != popupPosition { popupPosition = settings.popupPosition }
         let startup = isLaunchAtLoginEnabled()

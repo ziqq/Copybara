@@ -3,21 +3,27 @@
 Copybara is a native, local clipboard-history utility for macOS 12 or later.
 No sign-in, backend, subscription or in-app purchase is required.
 
+In response to guideline 2.4.5, version 0.1.16 (18) removes the Accessibility
+API calls used to check and request access. When you select a clip to paste,
+Copybara writes it to the macOS pasteboard and uses public Core Graphics APIs
+to send Command-V to the previously active app. This requires the macOS
+PostEvent permission. Copybara sends the shortcut only in response to your
+paste action and does not read the screen or inspect other apps' controls.
+
 ## Review steps
 
-1. Launch Copybara. It appears in the menu bar; follow the welcome screen.
-2. Copy harmless sample text in TextEdit or a browser. Press Command-Shift-V to
-   open history, type to search, and select the sample entry.
-3. To test automatic pasting, use the welcome screen's Grant Accessibility
-   action, then enable Copybara in System Settings → Privacy & Security →
-   Accessibility. If Copybara is missing from the list, use + to add
-   `/Applications/Copybara.app`, then enable it. Return to the destination app
-   with an editable field focused.
-4. Open history with Command-Shift-V and press Return. Copybara places the clip
-   on the pasteboard and posts the Command-V keyboard shortcut to the focused
-   application. It does not read screen contents or manipulate other apps' UI
-   through Accessibility. Permission may require relaunching the app after it
-   is granted or the installed signing identity changes.
+1. Launch Copybara. Its icon appears in the menu bar. Complete or dismiss the
+   welcome screen if it appears.
+2. In TextEdit, copy two different lines of sample text one at a time. Place
+   the cursor on a blank line. Press Command-Shift-V to open history, select
+   the first line, and press Return.
+3. If Copybara opens the permission guide, click **Allow Automatic Pasting…**
+   and follow the macOS instructions. You can also grant it in System Settings → Privacy &
+   Security. Depending on the macOS version, look under Accessibility, Device
+   Control and Data Access, or System & App Protection Override.
+4. With permission granted and the cursor in TextEdit, reopen Copybara with
+   Command-Shift-V, select the first line, and press Return. The popup closes
+   and the first line appears in TextEdit.
 5. Pin an entry, add a comment using Option-N, and search for the comment. The
    context menu also offers paste without formatting and deletion.
 6. Open Settings to manage history, privacy exclusions and text snippets.
@@ -40,3 +46,8 @@ are developer-only tools and are not part of the app bundle.
 
 The website/support/privacy links are in the locale metadata files. Screenshots
 use controlled demonstration entries, never a user's private clipboard.
+
+Apple documents the permission in
+[`CGRequestPostEventAccess`](https://developer.apple.com/documentation/coregraphics/cgrequestposteventaccess())
+and the distinction from Accessibility API access in the
+[Apple DTS forum](https://developer.apple.com/forums/thread/744440).

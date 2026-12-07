@@ -1,6 +1,6 @@
 # Copybara privacy policy
 
-Last updated: 2 December 2026.
+Last updated: 4 December 2026.
 This policy covers Copybara for macOS and this website. Developer: Anton Ustinoff. Contact: [a.a.ustinoff@gmail.com](mailto:a.a.ustinoff@gmail.com).
 
 ## Clipboard history stays on your Mac
@@ -8,9 +8,9 @@ This policy covers Copybara for macOS and this website. Developer: Anton Ustinof
 Copybara reads eligible clipboard entries while recording is enabled and stores text, images, rich text and file references locally. History may include the source app identifier, timestamps, copy counts, pinned state and comments. Snippets and preferences are also stored locally. The developer does not receive this content.
 Copybara does not require an account and has no cloud synchronization, advertising, analytics SDK or remote crash reporting. It filters recognized concealed, transient and generated clipboard types. This depends on the copying app marking its content correctly; unmarked sensitive content can still enter history. You can pause recording, exclude apps and delete history.
 
-## Accessibility
+## Keyboard events for direct paste
 
-Accessibility permission enables automatic pasting by sending the paste keyboard shortcut to the application you select. Copybara does not use Accessibility to read screen contents or the contents of other apps. You can revoke permission in System Settings; automatic pasting then stops working.
+When you select a clip to paste, Copybara writes it to the clipboard and sends the paste shortcut to the application you were using. This uses the macOS permission to send keyboard events (PostEvent). Copybara does not use Accessibility APIs or read the screen. You can revoke the permission in System Settings under Privacy & Security. If you revoke it, you can still copy clips and paste them yourself.
 
 ## Updates and external services
 

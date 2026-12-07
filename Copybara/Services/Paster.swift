@@ -6,44 +6,36 @@ import AppKit
 /// Places an item on the pasteboard and pastes it into the frontmost app by
 /// synthesizing a ⌘V keystroke.
 ///
-/// Synthesizing keystrokes requires the Accessibility permission — the only
-/// permission Copybara ever asks for. It is requested lazily, on the first paste.
+/// Synthesizing keystrokes requires Core Graphics' PostEvent permission.
 ///
 /// Staging and pasting are separate steps because the caller usually needs to
 /// re-activate the target app (which lost focus to Copybara's popup) *between*
 /// putting the text on the pasteboard and sending ⌘V.
 final class Paster {
     private let pasteboard: NSPasteboard
-    private let accessibilityPermission: () -> Bool
+    private let postEventAccess: () -> Bool
     private let frontmostPID: () -> pid_t?
     private let postEvent: (CGEvent, CGEventTapLocation) -> Void
 
     init(pasteboard: NSPasteboard = .general,
-         accessibilityPermission: @escaping () -> Bool = { AXIsProcessTrusted() && CGPreflightPostEventAccess() },
+         accessibilityPermission postEventAccess: @escaping () -> Bool = CGPreflightPostEventAccess,
          frontmostPID: @escaping () -> pid_t? = { NSWorkspace.shared.frontmostApplication?.processIdentifier },
          postEvent: @escaping (CGEvent, CGEventTapLocation) -> Void = { $0.post(tap: $1) }) {
         self.pasteboard = pasteboard
-        self.accessibilityPermission = accessibilityPermission
+        self.postEventAccess = postEventAccess
         self.frontmostPID = frontmostPID
         self.postEvent = postEvent
     }
 
-    /// Whether the app currently holds the Accessibility permission.
-    var hasAccessibilityPermission: Bool { accessibilityPermission() }
+    /// Whether macOS currently allows the app to post keyboard events.
+    var hasPostEventAccess: Bool { postEventAccess() }
 
-    /// Prompts the user to grant Accessibility permission if not already granted.
-    /// Returns the current trust state.
+    /// Requests PostEvent permission and returns the current authorization.
     @discardableResult
-    func ensureAccessibilityPermission() -> Bool {
-        // "AXTrustedCheckOptionPrompt" is the string value of
-        // kAXTrustedCheckOptionPrompt; used literally to avoid SDK-specific
-        // Unmanaged/CFString import differences.
-        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
-        let trusted = AXIsProcessTrustedWithOptions(options)
-        if trusted && !CGPreflightPostEventAccess() {
-            CGRequestPostEventAccess()
-        }
-        return hasAccessibilityPermission
+    func requestPostEventAccess() -> Bool {
+        if hasPostEventAccess { return true }
+        _ = CGRequestPostEventAccess()
+        return hasPostEventAccess
     }
 
     /// Writes `text` to the pasteboard without pasting.
@@ -85,10 +77,10 @@ final class Paster {
     }
 
     /// Synthesizes ⌘V into whatever app is currently frontmost.
-    /// Requires Accessibility permission; no-ops (with a log) otherwise.
+    /// Posts the shortcut only when macOS authorizes keyboard event posting.
     func pasteIntoFrontmostApp(expectedPID: pid_t? = nil) {
-        guard hasAccessibilityPermission else {
-            Log.paste.error("Cannot paste: Accessibility permission is missing")
+        guard hasPostEventAccess else {
+            Log.paste.error("Cannot paste: PostEvent permission is missing")
             return
         }
         guard let targetPID = frontmostPID(),

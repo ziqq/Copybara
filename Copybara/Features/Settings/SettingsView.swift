@@ -1,7 +1,6 @@
 // Copyright (c) 2026 Anton Ustinoff. All rights reserved.
 // Use and redistribution are subject to LICENSE.
 
-import ApplicationServices
 import KeyboardShortcuts
 import SwiftUI
 
@@ -142,16 +141,16 @@ struct SettingsView: View {
 
             Section(header: Text("Permissions")) {
                 HStack {
-                    Text("Accessibility")
+                    Text("Automatic Pasting")
                     Spacer()
-                    Text(L10n.string(oo.accessibilityGranted ? "Granted" : "Not granted"))
+                    Text(L10n.string(oo.canPostEvents ? "Granted" : "Not granted"))
                         .font(.caption)
-                        .foregroundColor(oo.accessibilityGranted ? .secondary : .orange)
+                        .foregroundColor(oo.canPostEvents ? .secondary : .orange)
                 }
                 Text("Needed to paste into the app you were using.")
                     .font(.caption)
                     .foregroundColor(.secondary)
-                Button("Open Accessibility Settings") {
+                Button("Open Settings") {
                     OnboardingController.openAccessibilitySettings()
                 }
             }

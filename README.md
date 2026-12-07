@@ -77,9 +77,8 @@ exactly one job well. That is the entire scope of Copybara.
 
 - **macOS 12.0 (Monterey) or later.** Newer-OS APIs are adopted behind
   `if #available` checks so the app runs everywhere down to 12.
-- **Accessibility permission** — required only so Copybara can paste into the
-  frontmost app (it synthesizes <kbd>⌘</kbd><kbd>V</kbd>). Copybara never reads the
-  screen or other apps' contents.
+- **Keyboard event posting permission (PostEvent)** — lets Copybara send
+  <kbd>⌘</kbd><kbd>V</kbd> to the app you were using.
 
 ## Back up and protect your clipboard history
 
@@ -136,10 +135,10 @@ xcodegen generate
 open Copybara.xcodeproj
 ```
 
-Then pick your signing team in *Signing & Capabilities* and run. On first paste,
-grant Accessibility in *System Settings → Privacy & Security → Accessibility*.
-Xcode runs **Copybara Debug**, which has its own bundle identifier, Accessibility
-grant, and login-item registration.
+Then pick your signing team in *Signing & Capabilities* and run. Select
+*Allow Automatic Pasting…* and follow the macOS instructions. Xcode runs
+**Copybara Debug**, which has its own bundle identifier, PostEvent grant, and
+login-item registration.
 
 ### No paid Apple Developer account?
 
@@ -147,13 +146,13 @@ You don't need one to use Copybara yourself. Sign in Xcode with a **free Apple I
 (Personal Team) and run — it's signed locally and runs on your Mac indefinitely
 (the iOS 7-day limit doesn't apply to Mac apps you build locally).
 
-To keep the Accessibility permission across rebuilds, put your team in a
+To retain the PostEvent permission across rebuilds, put your team in a
 git-ignored `Config/Local.xcconfig` (`DEVELOPMENT_TEAM = XXXXXXXXXX`); ad-hoc
 builds lose it on every rebuild.
 
 Releases starting with 0.1.6 use one stable certificate, with a regression check
 across different versions. Migrating from an older ad-hoc release requires
-removing the old Accessibility entry and adding the installed app once.
+allowing the installed app to send keyboard events again in Privacy & Security.
 
 To build a DMG without a certificate, run `./scripts/build_dmg.sh` (no
 `DEVELOPMENT_TEAM` or `COPYBARA_CODE_SIGN_IDENTITY`); the app is ad-hoc signed.

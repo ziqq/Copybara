@@ -18,13 +18,13 @@ final class OnboardingController {
          openSettings: (() -> Void)? = nil) {
         self.paster = paster
         self.settings = settings
-        self.requestPermission = requestPermission ?? paster.ensureAccessibilityPermission
+        self.requestPermission = requestPermission ?? paster.requestPostEventAccess
         self.openSettings = openSettings ?? { Self.openAccessibilitySettings() }
     }
 
-    /// Also restores permission guidance when an update loses Accessibility.
+    /// Also restores guidance when keyboard event posting permission is missing.
     func showIfNeeded() {
-        guard !settings.hasCompletedOnboarding || !paster.hasAccessibilityPermission else { return }
+        guard !settings.hasCompletedOnboarding || !paster.hasPostEventAccess else { return }
         show()
     }
 
@@ -59,9 +59,16 @@ final class OnboardingController {
         window?.close()
     }
 
-    /// Opens the Accessibility pane of System Settings.
+    /// Opens settings for the macOS permission that controls keyboard event posting.
     static func openAccessibilitySettings(openURL: (URL) -> Bool = { NSWorkspace.shared.open($0) }) {
-        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") else { return }
+        let destination: URL?
+        if #available(macOS 27.3, *) {
+            // PostEvent moved out of the Accessibility pane in macOS 27.3.
+            destination = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.systempreferences")
+        } else {
+            destination = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+        }
+        guard let url = destination else { return }
         _ = openURL(url)
     }
 }
