@@ -61,7 +61,7 @@ nav a { color: #ccc; text-decoration: none; }
 .notice { color: var(--muted); font-size: 13px; }
 .hero .notice { margin-top: 20px; }
 .app-preview { min-width: 0; margin: 0; }
-/* Native window cropped from the original capture, without its presentation canvas. */
+/* The crop retains the captured background behind Liquid Glass. */
 .history-crop { overflow: hidden; border-radius: 14px; background: var(--surface); }
 .history-crop img { display: block; width: 100%; height: auto; }
 figcaption { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
