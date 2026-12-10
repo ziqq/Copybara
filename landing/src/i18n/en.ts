@@ -10,7 +10,7 @@ const en: Translation = {
   nav: {label: 'Main navigation', language: 'Language', home: 'Home', privacy: 'Privacy', support: 'Support'},
   hero: {
     eyebrow: 'For macOS', title: 'Copy now. Paste later.',
-    lead: 'Find text, images and files in your clipboard history. Press Return to paste a clip into the app you were using.',
+    lead: 'Find and paste text, links, images and files you copied earlier.',
     body: 'Copybara remembers text, images, formatted text and files. Open your history, search, and press Return to paste into the app you were using.',
     download: 'Download for Mac', guide: 'How it works', note: 'Free · macOS 12+ · DMG via GitHub',
     alt: 'Copybara clipboard history with text, a PDF, a link and an image',
