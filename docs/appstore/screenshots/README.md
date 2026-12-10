@@ -11,8 +11,8 @@ window with demo clips and a short heading per scene in English and Russian.
 - `en/` and `ru/`: upload PNGs, 2880 × 1800 pixels, opaque RGB. The screenshot
   fixture places the backdrop beneath the native Liquid Glass popup before
   capture. The export places the native Settings window over the same backdrop.
-- `web/en/` and `web/ru/`: separate landing page images, including the native
-  window crops with transparent corners.
+- `web/en/` and `web/ru/`: separate landing page images. The WebP crops keep
+  the captured Liquid Glass backgrounds and the native Settings window.
 - `contact-sheet.png`: review only, English above Russian.
 - `manifest.json`: upload file order, language and dimensions.
 
