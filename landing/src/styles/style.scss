@@ -51,6 +51,8 @@ nav a { color: #ccc; text-decoration: none; }
 }
 .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 40px; align-items: center; padding: 88px 0 48px; }
 .hero h1 { max-width: 440px; }
+.hero-copy:lang(ru) { container-type: inline-size; }
+.hero h1:lang(ru) { max-width: none; font-size: min(11.5cqi, clamp(2.25rem, 4.4vw, 3.5rem)); }
 .eyebrow { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .lead { color: #bcbcbc; font-size: 23px; line-height: 1.45; max-width: 440px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; }
