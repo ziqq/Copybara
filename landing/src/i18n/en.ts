@@ -4,15 +4,15 @@ import type {Translation} from './types.ts';
 const en: Translation = {
   label: 'English',
   meta: {
-    index: {title: 'Copybara — clipboard history for Mac', description: 'A native clipboard manager for macOS. Search text, images and links, pin useful clips and paste with your keyboard. Your history stays on your Mac.'},
+    index: {title: 'Copybara — clipboard history for Mac', description: 'Free clipboard history for Mac. Find copied text, links and images, pin what you need and paste with your keyboard. No cloud sync.'},
     privacy: {title: 'Privacy — Copybara', description: 'How Copybara stores clipboard history locally, sends the paste shortcut, and checks for updates. Privacy information for the app and website.'},
   },
   nav: {label: 'Main navigation', language: 'Language', home: 'Home', privacy: 'Privacy', support: 'Support'},
   hero: {
     eyebrow: 'For macOS', title: 'Copy now. Paste later.',
-    lead: 'Find and paste text, links, images and files you copied earlier.',
+    lead: 'Find copied text, links and images, pin what you need and paste with your keyboard.',
     body: 'Copybara remembers text, images, formatted text and files. Open your history, search, and press Return to paste into the app you were using.',
-    download: 'Download for Mac', guide: 'How it works', note: 'Free · macOS 12+ · DMG via GitHub',
+    download: 'Download for Mac', guide: 'How it works', note: 'Free · No cloud sync · macOS 12+ · DMG via GitHub',
     alt: 'Copybara clipboard history with text, a PDF, a link and an image',
     caption: 'Copybara with Liquid Glass on macOS 26 and later.',
   },
