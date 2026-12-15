@@ -4,9 +4,11 @@
 {% block content %}
 <main>
   <section class="hero" aria-labelledby="intro">
-    <div class="hero-copy">
+    <div class="hero-heading">
       <p class="eyebrow">{{ t.hero.eyebrow }}</p>
       <h1 id="intro">{{ t.hero.title }}</h1>
+    </div>
+    <div class="hero-copy">
       <p class="lead">{{ t.hero.lead }}</p>
       <div class="actions">
         <a class="button" href="{{ links.download }}" data-download>{{ t.hero.download }}</a>
@@ -25,7 +27,7 @@
     <ol class="keyboard-flow">
       <li><kbd>⌘⇧V</kbd><span>{{ t.steps.open }}</span></li>
       <li>{{ t.steps.find }}</li>
-      <li><kbd>↵</kbd><span>{{ t.steps.paste }}</span></li>
+      <li><kbd>Return</kbd><span>{{ t.steps.paste }}</span></li>
     </ol>
     <p class="notice">{{ t.steps.permission }}</p>
   </section>
@@ -55,6 +57,15 @@
     <h2 id="privacy-title">{{ t.data.title }}</h2>
     {% for paragraph in t.data.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
     <a href="{{ links.privacy }}">{{ t.data.link }}</a>
+  </section>
+  <section class="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{{ t.faq.title }}</h2>
+    {% for item in t.faq.items %}
+    <details>
+      <summary>{{ item.title }}</summary>
+      <p>{{ item.text }}</p>
+    </details>
+    {% endfor %}
   </section>
   <section class="download" aria-labelledby="download-title">
     <h2 id="download-title">{{ t.download.title }}</h2>
