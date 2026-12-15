@@ -49,10 +49,19 @@ nav a { color: #ccc; text-decoration: none; }
   font-size: 14px;
   cursor: pointer;
 }
-.hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 40px; align-items: center; padding: 88px 0 48px; }
-.hero h1 { max-width: 440px; }
-.hero-copy:lang(ru) { container-type: inline-size; }
-.hero h1:lang(ru) { max-width: none; font-size: min(11.5cqi, clamp(2.25rem, 4.4vw, 3.5rem)); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-areas: "heading preview" "copy preview";
+  column-gap: 40px;
+  row-gap: 24px;
+  align-items: center;
+  padding: 56px 0 48px;
+}
+.hero-heading { grid-area: heading; align-self: end; }
+.hero h1 { margin-bottom: 0; font-size: clamp(2rem, 4.7vw, 3.5rem); text-wrap: balance; }
+.hero-copy { grid-area: copy; align-self: start; }
+.hero .lead { margin-top: 0; }
 .eyebrow { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .lead { color: #bcbcbc; font-size: 23px; line-height: 1.45; max-width: 440px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 36px; }
@@ -62,7 +71,7 @@ nav a { color: #ccc; text-decoration: none; }
 .button.secondary:hover { background: #1c1c1c; border-color: #777; }
 .notice { color: var(--muted); font-size: 13px; }
 .hero .notice { margin-top: 20px; }
-.app-preview { min-width: 0; margin: 0; }
+.app-preview { grid-area: preview; min-width: 0; margin: 0; }
 /* The crop retains the captured background behind Liquid Glass. */
 .history-crop { overflow: hidden; border-radius: 14px; background: var(--surface); }
 .history-crop img { display: block; width: 100%; height: auto; }
@@ -84,6 +93,11 @@ kbd { display: inline-block; padding: 2px 12px; border: 1px solid #555; border-r
 .menu-preview img { max-height: 520px; object-fit: contain; border: 0; }
 .data-use { max-width: 760px; padding: 64px 0; }
 .data-use h2 { margin-top: 20px; }
+.faq { max-width: 760px; padding-bottom: 40px; }
+.faq details { padding: 16px 0; border-top: 1px solid var(--border); }
+.faq details:last-child { border-bottom: 1px solid var(--border); }
+.faq summary { font-weight: 600; cursor: pointer; }
+.faq p { margin-bottom: 0; color: var(--muted); }
 .download { padding: 48px 24px; margin: 24px 0 80px; border: 1px solid #3b3b3b; border-radius: 16px; text-align: center; }
 .download p { color: var(--muted); font-size: 21px; margin: 0 0 32px; }
 .download .button { min-width: 220px; }
@@ -102,9 +116,13 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--surface); font-fa
 .policy th { background: var(--surface); }
 .site-preference { padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 14px; }
 
+@media (min-width: 900px) {
+  .hero { grid-template-areas: "heading heading" "copy preview"; }
+  .hero-copy { align-self: center; }
+}
 @media (max-width: 900px) {
   .site-header, nav { gap: 18px; }
-  .hero { gap: 28px; }
+  .hero { column-gap: 28px; }
   .hero .actions { gap: 10px; }
   .button { padding-inline: 16px; }
   .keyboard-flow { gap: 16px; }
@@ -119,7 +137,7 @@ code { padding: 2px 5px; border-radius: 4px; background: var(--surface); font-fa
   .wordmark img { width: 34px; height: 34px; }
   .language-picker { grid-column: 2; grid-row: 1; }
   nav { grid-column: 1 / -1; grid-row: 2; margin: 0; gap: 24px; font-size: 14px; }
-  .hero { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "copy" "preview"; padding: 48px 0 32px; }
   h1 { max-width: 520px; font-size: clamp(40px, 8vw, 56px); }
   .lead { font-size: 20px; }
   .hero .actions { margin-top: 28px; }
